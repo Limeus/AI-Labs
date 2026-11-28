@@ -1,0 +1,6 @@
+.data/
+.venv/
+.ipynb_checkpoints/
+__pycache__/
+/.vscode/
+/Лабораторные работы*.docx

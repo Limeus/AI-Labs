@@ -1,0 +1,9 @@
+lab,task,stage,variant,n_test,f1_macro,accuracy,mae,rmse,r2
+4,classification,own_baseline,baseline,11702,0.964938147571,0.964877798667,,,
+4,classification,own_tuned,larger_forest,11702,0.996752592442,0.996752691848,,,
+4,classification,sklearn_baseline,baseline,11702,0.96871276749,0.968723295163,,,
+4,classification,sklearn_tuned,larger_forest,11702,0.997692327947,0.997692702102,,,
+4,regression,own_baseline,baseline,18345,,,2.52193928306,5.45515692939,0.879319083877
+4,regression,own_tuned,more_features,18345,,,1.58020835229,4.01578874791,0.9346017965
+4,regression,sklearn_baseline,baseline,18345,,,2.64442578521,6.01914455907,0.853075693751
+4,regression,sklearn_tuned,more_features,18345,,,1.65482706842,4.29126849978,0.925321518463
