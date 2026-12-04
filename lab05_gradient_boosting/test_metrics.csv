@@ -4,6 +4,6 @@ lab,task,stage,variant,n_test,f1_macro,accuracy,mae,rmse,r2
 5,classification,sklearn_baseline,baseline,11702,0.969167052362,0.969236028029,,,
 5,classification,sklearn_tuned,denser_boost,11702,0.998718023915,0.998718167835,,,
 5,regression,own_baseline,baseline,18345,,,3.23502090722,6.69999342959,0.817957473229
-5,regression,own_tuned,video_features,18345,,,1.66379072813,3.97016448378,0.936079361981
+5,regression,own_tuned,video_features,18345,,,1.66378419281,3.97016391434,0.936079380318
 5,regression,sklearn_baseline,baseline,18345,,,3.06325887204,6.34751747351,0.836607577617
 5,regression,sklearn_tuned,video_features,18345,,,1.71921971569,3.99402835609,0.935308623957

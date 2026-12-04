@@ -21,6 +21,14 @@ import lab_models as own
 from lab_data import CAT, SEED, video_features
 
 
+class DurationRegressor(TransformedTargetRegressor):
+    """Возвращает неотрицательное время в исходной шкале."""
+
+    def predict(self, X, **predict_params):
+        prediction = super().predict(X, **predict_params)
+        return np.maximum(prediction, 0.0)
+
+
 @dataclass(frozen=True)
 class Variant:
     key: str
@@ -172,7 +180,9 @@ def pipeline(lab, task, variant, custom=False):
     steps.append(('model', model))
     fitted = Pipeline(steps)
     if variant.log_target:
-        fitted = TransformedTargetRegressor(regressor=fitted, func=np.log1p, inverse_func=np.expm1)
+        return DurationRegressor(regressor=fitted, func=np.log1p, inverse_func=np.expm1)
+    if task == 'regression':
+        return DurationRegressor(regressor=fitted)
     return fitted
 
 

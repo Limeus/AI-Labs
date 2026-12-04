@@ -10,6 +10,20 @@ from sklearn.base import BaseEstimator, ClassifierMixin, RegressorMixin
 from sklearn.utils.validation import check_is_fitted, validate_data
 
 
+@njit(cache=True)
+def _squared_distances(queries, samples):
+    """Суммируем квадраты разностей напрямую, сохраняя точность для близких точек."""
+    distances = np.empty((len(queries), len(samples)), dtype=np.float64)
+    for query in range(len(queries)):
+        for sample in range(len(samples)):
+            squared = 0.0
+            for feature in range(samples.shape[1]):
+                difference = queries[query, feature] - samples[sample, feature]
+                squared += difference * difference
+            distances[query, sample] = squared
+    return distances
+
+
 class _KNN(BaseEstimator):
     def __init__(self, n_neighbors=5, weights='uniform', batch_size=96):
         self.n_neighbors = n_neighbors
@@ -20,22 +34,18 @@ class _KNN(BaseEstimator):
         self.X_, self.y_ = validate_data(self, X, y, dtype=np.float64)
         if not 1 <= self.n_neighbors <= len(self.y_):
             raise ValueError('n_neighbors должно лежать от 1 до числа обучающих объектов.')
-        self.squared_norms_ = np.einsum('ij,ij->i', self.X_, self.X_)
+        self.X_ = np.ascontiguousarray(self.X_)
 
     def _neighbors(self, X):
         check_is_fitted(self, 'X_')
-        X = validate_data(self, X, reset=False, dtype=np.float64)
+        X = np.ascontiguousarray(validate_data(self, X, reset=False, dtype=np.float64))
         for start in range(0, len(X), self.batch_size):
             batch = X[start:start + self.batch_size]
-            distance_squared = batch @ self.X_.T
-            distance_squared *= -2
-            distance_squared += self.squared_norms_
-            distance_squared += np.einsum('ij,ij->i', batch, batch)[:, None]
-            np.maximum(distance_squared, 0, out=distance_squared)
+            distance_squared = _squared_distances(batch, self.X_)
             indices = np.argpartition(distance_squared, self.n_neighbors - 1, axis=1)[:, :self.n_neighbors]
             neighbors = self.y_[indices]
             if self.weights == 'distance':
-                distances = np.linalg.norm(batch[:, None, :] - self.X_[indices], axis=2)
+                distances = np.sqrt(np.take_along_axis(distance_squared, indices, axis=1))
                 exact = distances == 0
                 weights = np.divide(1.0, distances, out=np.zeros_like(distances), where=~exact)
                 has_exact = exact.any(axis=1)

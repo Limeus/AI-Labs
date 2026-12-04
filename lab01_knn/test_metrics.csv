@@ -3,7 +3,7 @@ lab,task,stage,variant,n_test,f1_macro,accuracy,mae,rmse,r2
 1,classification,own_tuned,distance,11702,0.843236229417,0.842932831995,,,
 1,classification,sklearn_baseline,baseline,11702,0.828923568794,0.828747222697,,,
 1,classification,sklearn_tuned,distance,11702,0.843236229417,0.842932831995,,,
-1,regression,own_baseline,baseline,18345,,,2.66982495503,6.28083324252,0.840022602585
-1,regression,own_tuned,video_features,18345,,,2.72783139796,6.51167412644,0.828047134278
+1,regression,own_baseline,baseline,18345,,,2.67126101935,6.27689114888,0.840223355557
+1,regression,own_tuned,video_features,18345,,,2.72858146386,6.5119502679,0.828032549911
 1,regression,sklearn_baseline,baseline,18345,,,2.66957197056,6.28014960206,0.840057426331
 1,regression,sklearn_tuned,video_features,18345,,,2.7230424939,6.51167344292,0.828047170377
